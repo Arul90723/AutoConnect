@@ -1,0 +1,235 @@
+
+{% extends "base.html" %}
+
+{% block title %}AutoConnect | Find Local Auto Drivers{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-label">
+            <i class="bi bi-geo-alt-fill"></i>
+            YOUR LOCAL RIDE, JUST A SEARCH AWAY
+        </div>
+
+        <h1>
+            Your Journey.<br>
+            <span>Your Local Auto.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover trusted auto-rickshaw drivers in your area.
+            Connect directly and make every journey easier.
+        </p>
+
+        <!-- LOCATION SEARCH -->
+        <form id="searchForm" class="search-box" action="/drivers" method="GET">
+
+            <div class="search-input-group">
+                <i class="bi bi-geo-alt"></i>
+
+                <div class="search-field">
+                    <label for="locationInput">YOUR LOCATION</label>
+
+                    <input
+                        type="text"
+                        id="locationInput"
+                        name="area"
+                        list="locationSuggestions"
+                        placeholder="Enter your area or locality"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <datalist id="locationSuggestions">
+                        <option value="Sreekrishnapuram">
+                        <option value="Mannarkkad">
+                        <option value="Ottapalam">
+                        <option value="Palakkad">
+                        <option value="Shoranur">
+                        <option value="Cherpulassery">
+                    </datalist>
+                </div>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-service">
+                <i class="bi bi-car-front"></i>
+                <div>
+                    <label>VEHICLE</label>
+                    <select name="vehicle">
+                        <option value="auto">Auto Rickshaw</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="search-button">
+                <i class="bi bi-search"></i>
+                Find Drivers
+            </button>
+
+        </form>
+
+        <button type="button" id="locationButton" class="location-button">
+            <i class="bi bi-crosshair"></i>
+            Use my current location
+        </button>
+
+    </div>
+</section>
+
+
+<!-- STATISTICS -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row text-center g-4">
+
+            <div class="col-6 col-lg-3">
+                <i class="bi bi-car-front stats-icon"></i>
+                <h3>Local</h3>
+                <p>Auto Drivers</p>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <i class="bi bi-geo-alt stats-icon"></i>
+                <h3>Area Based</h3>
+                <p>Driver Search</p>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <i class="bi bi-shield-check stats-icon"></i>
+                <h3>Verified</h3>
+                <p>Approved Listings</p>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <i class="bi bi-star stats-icon"></i>
+                <h3>Community</h3>
+                <p>Ratings & Reviews</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- LOCATIONS -->
+<section class="locations-section" id="locations">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span>EXPLORE NEARBY</span>
+            <h2>Browse by Location</h2>
+            <p>Choose your area to find local auto drivers.</p>
+        </div>
+
+        <div class="row g-3">
+
+            {% for area in [
+                'Sreekrishnapuram',
+                'Mannarkkad',
+                'Ottapalam',
+                'Palakkad',
+                'Shoranur',
+                'Cherpulassery'
+            ] %}
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <a href="{{ url_for('drivers', area=area) }}"
+                   class="location-card">
+                    <i class="bi bi-geo-alt"></i>
+                    <span>{{ area }}</span>
+                    <i class="bi bi-arrow-up-right location-arrow"></i>
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span>SIMPLE & CONVENIENT</span>
+            <h2>How AutoConnect Works</h2>
+            <p>Find your local auto driver in three simple steps.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h4>01. Search</h4>
+                    <p>Enter your area to discover nearby auto drivers.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="bi bi-telephone"></i>
+                    </div>
+                    <h4>02. Connect</h4>
+                    <p>View approved driver details and contact them directly.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="bi bi-star"></i>
+                    </div>
+                    <h4>03. Review</h4>
+                    <p>Share your experience through ratings and reviews.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- DRIVER CONTRIBUTION -->
+<section class="contribute-section">
+
+    <div class="container">
+        <div class="contribute-card">
+
+            <div>
+                <span>GROW YOUR LOCAL COMMUNITY</span>
+                <h2>Know a local auto driver?</h2>
+                <p>
+                    Help your community by submitting driver details
+                    for administrator approval.
+                </p>
+            </div>
+
+            <a href="/register" class="btn btn-gold btn-lg">
+                Add Driver Details
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
