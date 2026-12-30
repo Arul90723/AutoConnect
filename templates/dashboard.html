@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Dashboard | AutoConnect{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="mb-5">
+        <span class="text-uppercase text-muted small">
+            AutoConnect Account
+        </span>
+
+        <h1 class="mt-2">
+            Welcome, {{ session.get('username') }}!
+        </h1>
+
+        <p class="text-muted">
+            Manage your activity and discover local auto drivers.
+        </p>
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-1">
+                            Driver Submissions
+                        </p>
+                        <h2>{{ submitted_drivers }}</h2>
+                    </div>
+
+                    <i class="bi bi-car-front fs-1 text-warning"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-1">
+                            Reviews Submitted
+                        </p>
+                        <h2>{{ total_reviews }}</h2>
+                    </div>
+
+                    <i class="bi bi-star fs-1 text-warning"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Actions -->
+
+    <h3 class="mb-4">Quick Actions</h3>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+
+                <i class="bi bi-search fs-1 text-warning mb-3"></i>
+
+                <h5>Find Auto Drivers</h5>
+
+                <p class="text-muted">
+                    Search for approved auto drivers in your area.
+                </p>
+
+                <a href="{{ url_for('home') }}#locations"
+                   class="btn btn-warning mt-auto">
+                    Search Drivers
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+
+                <i class="bi bi-plus-circle fs-1 text-warning mb-3"></i>
+
+                <h5>Submit Driver Details</h5>
+
+                <p class="text-muted">
+                    Help your community by submitting driver information.
+                </p>
+
+              <a href="{{ url_for('submit_driver') }}"
+   class="btn btn-warning mt-auto">
+    Submit Details
+</a>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+
+                <i class="bi bi-star-half fs-1 text-warning mb-3"></i>
+
+                <h5>Share Reviews</h5>
+
+                <p class="text-muted">
+                    Rate and review drivers after using their service.
+                </p>
+
+                <button class="btn btn-outline-secondary mt-auto"
+                        disabled>
+                    Coming Soon
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

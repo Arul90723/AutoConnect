@@ -23,17 +23,23 @@
         </h1>
 
         <p class="hero-description">
-            Discover trusted auto-rickshaw drivers in your area.
-            Connect directly and make every journey easier.
+            Discover trusted auto-rickshaw and electric auto drivers
+            in your area. Connect directly and make every journey easier.
         </p>
 
-        <!-- LOCATION SEARCH -->
-        <form id="searchForm" class="search-box" action="/drivers" method="GET">
+        <!-- LOCATION AND VEHICLE SEARCH -->
+        <form id="searchForm"
+              class="search-box"
+              action="{{ url_for('drivers') }}"
+              method="GET">
 
+            <!-- LOCATION -->
             <div class="search-input-group">
+
                 <i class="bi bi-geo-alt"></i>
 
                 <div class="search-field">
+
                     <label for="locationInput">YOUR LOCATION</label>
 
                     <input
@@ -54,40 +60,74 @@
                         <option value="Shoranur">
                         <option value="Cherpulassery">
                     </datalist>
+
                 </div>
+
             </div>
 
             <div class="search-divider"></div>
 
+            <!-- VEHICLE TYPE -->
             <div class="search-service">
+
                 <i class="bi bi-car-front"></i>
+
                 <div>
-                    <label>VEHICLE</label>
-                    <select name="vehicle">
-                        <option value="auto">Auto Rickshaw</option>
+
+                    <label for="vehicleType">VEHICLE</label>
+
+                    <select name="vehicle_type"
+                            id="vehicleType">
+
+                        <option value="">
+                            All Vehicle Types
+                        </option>
+
+                        <option value="Auto Rickshaw">
+                            Auto Rickshaw
+                        </option>
+
+                        <option value="Electric Auto">
+                            Electric Auto
+                        </option>
+
                     </select>
+
                 </div>
+
             </div>
 
+            <!-- SEARCH BUTTON -->
             <button type="submit" class="search-button">
+
                 <i class="bi bi-search"></i>
                 Find Drivers
+
             </button>
 
         </form>
 
-        <button type="button" id="locationButton" class="location-button">
+
+        <!-- CURRENT LOCATION -->
+        <button type="button"
+                id="locationButton"
+                class="location-button">
+
             <i class="bi bi-crosshair"></i>
             Use my current location
+
         </button>
 
     </div>
+
 </section>
 
 
 <!-- STATISTICS -->
 <section class="stats-section">
+
     <div class="container">
+
         <div class="row text-center g-4">
 
             <div class="col-6 col-lg-3">
@@ -115,7 +155,9 @@
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 
@@ -125,9 +167,15 @@
     <div class="container">
 
         <div class="section-heading text-center">
+
             <span>EXPLORE NEARBY</span>
+
             <h2>Browse by Location</h2>
-            <p>Choose your area to find local auto drivers.</p>
+
+            <p>
+                Choose your area to find local auto drivers.
+            </p>
+
         </div>
 
         <div class="row g-3">
@@ -142,12 +190,22 @@
             ] %}
 
             <div class="col-6 col-md-4 col-lg-2">
-                <a href="{{ url_for('drivers', area=area) }}"
+
+                <a href="{{ url_for(
+                    'drivers',
+                    area=area,
+                    vehicle_type=''
+                ) }}"
                    class="location-card">
+
                     <i class="bi bi-geo-alt"></i>
+
                     <span>{{ area }}</span>
+
                     <i class="bi bi-arrow-up-right location-arrow"></i>
+
                 </a>
+
             </div>
 
             {% endfor %}
@@ -155,6 +213,7 @@
         </div>
 
     </div>
+
 </section>
 
 
@@ -164,46 +223,77 @@
     <div class="container">
 
         <div class="section-heading text-center">
+
             <span>SIMPLE & CONVENIENT</span>
+
             <h2>How AutoConnect Works</h2>
-            <p>Find your local auto driver in three simple steps.</p>
+
+            <p>
+                Find your local auto driver in three simple steps.
+            </p>
+
         </div>
 
         <div class="row g-4">
 
             <div class="col-md-4">
+
                 <div class="step-card">
+
                     <div class="step-icon">
                         <i class="bi bi-search"></i>
                     </div>
+
                     <h4>01. Search</h4>
-                    <p>Enter your area to discover nearby auto drivers.</p>
+
+                    <p>
+                        Enter your area and select your preferred vehicle.
+                    </p>
+
                 </div>
+
             </div>
 
             <div class="col-md-4">
+
                 <div class="step-card">
+
                     <div class="step-icon">
                         <i class="bi bi-telephone"></i>
                     </div>
+
                     <h4>02. Connect</h4>
-                    <p>View approved driver details and contact them directly.</p>
+
+                    <p>
+                        View approved driver details and contact them directly.
+                    </p>
+
                 </div>
+
             </div>
 
             <div class="col-md-4">
+
                 <div class="step-card">
+
                     <div class="step-icon">
                         <i class="bi bi-star"></i>
                     </div>
+
                     <h4>03. Review</h4>
-                    <p>Share your experience through ratings and reviews.</p>
+
+                    <p>
+                        Share your experience through ratings and reviews.
+                    </p>
+
                 </div>
+
             </div>
 
         </div>
 
     </div>
+
 </section>
 
 
@@ -211,23 +301,46 @@
 <section class="contribute-section">
 
     <div class="container">
+
         <div class="contribute-card">
 
             <div>
+
                 <span>GROW YOUR LOCAL COMMUNITY</span>
+
                 <h2>Know a local auto driver?</h2>
+
                 <p>
                     Help your community by submitting driver details
                     for administrator approval.
                 </p>
+
             </div>
 
-            <a href="/register" class="btn btn-gold btn-lg">
-                Add Driver Details
-                <i class="bi bi-arrow-right"></i>
-            </a>
+            {% if session.get('user_id') and session.get('role') == 'user' %}
+
+                <a href="{{ url_for('submit_driver') }}"
+                   class="btn btn-gold btn-lg">
+
+                    Add Driver Details
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            {% elif not session.get('user_id') %}
+
+                <a href="{{ url_for('register') }}"
+                   class="btn btn-gold btn-lg">
+
+                    Join AutoConnect
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            {% endif %}
 
         </div>
+
     </div>
 
 </section>

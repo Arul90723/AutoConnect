@@ -1,0 +1,132 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | AutoConnect{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="mb-5">
+        <span class="text-uppercase text-muted small">
+            Administration Panel
+        </span>
+
+        <h1 class="mt-2">
+            Welcome, Administrator!
+        </h1>
+
+        <p class="text-muted">
+            Monitor AutoConnect users, driver listings and reviews.
+        </p>
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-people fs-2 text-warning mb-3"></i>
+                <p class="text-muted mb-1">Registered Users</p>
+                <h2>{{ total_users }}</h2>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-car-front fs-2 text-warning mb-3"></i>
+                <p class="text-muted mb-1">Total Drivers</p>
+                <h2>{{ total_drivers }}</h2>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-clock-history fs-2 text-warning mb-3"></i>
+                <p class="text-muted mb-1">Pending Approval</p>
+                <h2>{{ pending_drivers }}</h2>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-check-circle fs-2 text-success mb-3"></i>
+                <p class="text-muted mb-1">Approved Drivers</p>
+                <h2>{{ approved_drivers }}</h2>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-star fs-2 text-warning mb-3"></i>
+                <p class="text-muted mb-1">Total Reviews</p>
+                <h2>{{ total_reviews }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Management Actions -->
+
+    <h3 class="mb-4">Management</h3>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-person-lines-fill fs-1 text-warning mb-3"></i>
+
+                <h5>Manage Users</h5>
+
+                <p class="text-muted">
+                    View registered AutoConnect users.
+                </p>
+
+                <button class="btn btn-outline-secondary mt-auto"
+                        disabled>
+                    Coming Soon
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-clipboard-check fs-1 text-warning mb-3"></i>
+
+                <h5>Driver Approvals</h5>
+
+                <p class="text-muted">
+                    Review pending driver submissions.
+                </p>
+<a href="{{ url_for('admin_pending_drivers') }}"
+   class="btn btn-warning mt-auto">
+    Review Submissions
+</a>
+                    
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-chat-square-text fs-1 text-warning mb-3"></i>
+
+                <h5>Review Management</h5>
+
+                <p class="text-muted">
+                    Monitor submitted driver reviews.
+                </p>
+
+                <button class="btn btn-outline-secondary mt-auto"
+                        disabled>
+                    Coming Soon
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

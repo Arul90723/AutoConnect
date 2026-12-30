@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}Submit Driver | AutoConnect{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card border-0 shadow-sm p-4">
+
+                <div class="text-center mb-4">
+                    <i class="bi bi-car-front fs-1 text-warning"></i>
+                    <h2 class="mt-2">Submit Driver Details</h2>
+
+                    <p class="text-muted">
+                        Help your community discover local auto drivers.
+                    </p>
+                </div>
+
+                <form method="POST">
+
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-3">
+                        {{ form.driver_name.label(class="form-label") }}
+                        {{ form.driver_name(class="form-control",
+                                            placeholder="Enter driver name") }}
+
+                        {% for error in form.driver_name.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.phone_number.label(class="form-label") }}
+                        {{ form.phone_number(class="form-control",
+                                             placeholder="10-digit phone number") }}
+
+                        {% for error in form.phone_number.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.vehicle_type.label(class="form-label") }}
+                        {{ form.vehicle_type(class="form-select") }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.location_id.label(class="form-label") }}
+                        {{ form.location_id(class="form-select") }}
+
+                        {% for error in form.location_id.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="alert alert-info small">
+                        <i class="bi bi-info-circle"></i>
+                        Submitted details will only become publicly visible
+                        after administrator approval. Ensure you have
+                        permission to share the driver's contact information.
+                    </div>
+
+                    {{ form.submit(class="btn btn-warning w-100") }}
+
+                </form>
+
+                <a href="{{ url_for('user_dashboard') }}"
+                   class="text-center mt-3">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
